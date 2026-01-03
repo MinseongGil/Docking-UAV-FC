@@ -13,7 +13,7 @@ void AHRS_Comm_Task(void *arg)
 	ORB_VELOCITY velocity;
 	ORB_ACCEL accel;
 	ORB_GYRO gyro;
-	float quater_seconds = 0.24f;
+	float quater_seconds = 0.05f;
 	float quater_seconds_counter = 0.0f;
 	ahrs_data.GPS_Valid = 0x0000;
 	float dT = 0.0f;
@@ -527,9 +527,9 @@ bool Microstrain_Poll_AHRS_Data()
 	USART_Transmit(USART2,(uint8_t*)&packet,sizeof(MICROSTRAIN_POLL_AHRS_GPS_DATA_PACKET));
 #endif
 #ifdef PERIOD_100US
-	Sleep(80);
+	Sleep(60);
 #else
-	Sleep(8);
+	Sleep(6);
 #endif
         
 #ifndef HILS
@@ -573,9 +573,9 @@ bool Microstrain_Poll_GPS_Data()
 	USART_Transmit(USART2,(uint8_t*)&packet,sizeof(MICROSTRAIN_POLL_AHRS_GPS_DATA_PACKET));
 #endif
 #ifdef PERIOD_100US
-	Sleep(80);
+	Sleep(60);
 #else
-	Sleep(8);
+	Sleep(6);
 #endif
         
 #ifndef HILS

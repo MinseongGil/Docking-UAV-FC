@@ -21,10 +21,6 @@ UseTrigger=1
 TriggerName=main
 LimitSize=0
 ByteLimit=50
-[Disassemble mode]
-mode=0
-[Breakpoints2]
-Count=0
 [Interrupts]
 Enabled=1
 [MemConfig]
@@ -36,9 +32,38 @@ Stop=1
 [Trace1]
 Enabled=0
 ShowSource=1
-[Aliases]
-Count=0
-SuppressDialog=0
 [Simulator]
 Freq=10000000
 MultiCoreRunAll=1
+[StLinkDriver]
+CStepIntDis=_ 0
+stlinkserialNo=DCB16307
+stlinkfoundProbes=
+[DebugChecksum]
+Checksum=29353331
+[Exceptions]
+StopOnUncaught=_ 0
+StopOnThrow=_ 0
+[CallStack]
+ShowArgs=0
+[Disassembly]
+MixedMode=1
+[Disassemble mode]
+mode=0
+[Breakpoints2]
+Bp0=_ 1 "EMUL_CODE" "{$PROJ_DIR$\Interrupt_Handler\stm32f4xx_it.c}.65.3" 0 0 1 "" 0 "" 0
+Count=1
+[Log file]
+LoggingEnabled=_ 0
+LogFile=_ ""
+Category=_ 0
+[TermIOLog]
+LoggingEnabled=_ 0
+LogFile=_ ""
+[Aliases]
+Count=0
+SuppressDialog=0
+[CallStackLog]
+Enabled=0
+[CallStackStripe]
+ShowTiming=1

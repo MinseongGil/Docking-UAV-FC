@@ -117,9 +117,11 @@
 		str r2, [r1,#0]
 		bx lr
 	Decode_8bytes:
-		ldmia r0,{r4-r5}
-		rev r3, r4
-		rev r2, r5
-		stmia r1,{r2-r3}
+		ldrt r5, [r0]
+		ldrt r6, [r0,#4]
+		rev r5, r5
+		rev r6, r6
+		strt r6, [r1]
+		strt r5, [r1,#4]
 		bx lr
 		END
